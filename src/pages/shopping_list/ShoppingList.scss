@@ -96,9 +96,25 @@
     }
 
     .ShoppingListClearButton {
-        margin-top: 10px;
-        margin-left: 0;
-        margin-right: 0;
+        // Plain underlined text under the add row rather than a second button:
+        // clearing the whole list is a rare, destructive action and should not
+        // compete with adding an item. The top margin is only there to keep it
+        // off the input above it.
+        align-self: center;
+        margin: 8px 0 0 0;
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--color-charcoal);
+        font-family: inherit;
+        font-style: inherit;
+        font-size: var(--font-size-xsmall);
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .ShoppingListClearButton:hover {
+        color: black;
     }
 
 
