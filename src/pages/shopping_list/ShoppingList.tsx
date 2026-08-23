@@ -88,12 +88,6 @@ const ShoppingList: React.FC = () => {
               <ShoppingListItem id={item.id} text={item.text} key={item.id} />
             ))}
             <div className="ShoppingListFooter">
-              <button
-                onClick={clearShoppingList}
-                className="ShoppingListButton ShoppingListClearButton"
-              >
-                Clear Shopping List
-              </button>
               <div className="ShoppingListItemInputContainer">
                 <input
                   className="ShoppingListItemInput"
@@ -114,6 +108,12 @@ const ShoppingList: React.FC = () => {
                   Add
                 </button>
               </div>
+              <button
+                onClick={clearShoppingList}
+                className="ShoppingListClearButton"
+              >
+                Clear Shopping List
+              </button>
             </div>
           </div>
         </div>
