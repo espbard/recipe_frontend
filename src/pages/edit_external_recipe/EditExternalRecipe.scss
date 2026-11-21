@@ -10,6 +10,8 @@
 
     #EditExternalRecipeTitle {
         text-align: center;
+        // Clear of the back button over the top left corner.
+        padding: 0 var(--back-button-clearance);
         color: var(--color-midnight-green);
     }
 

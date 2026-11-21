@@ -11,6 +11,8 @@ import { Icon } from "../../../common/common";
 import { useNavigate } from "react-router-dom";
 interface PageTemplateProps {
   content: JSX.Element | undefined;
+  // The back button lies over the top left of the content, where it stays
+  // put while the page scrolls, instead of taking up a row of its own.
   hasBackButton?: boolean;
 }
 
@@ -77,19 +79,6 @@ const PageTemplate: React.FC<PageTemplateProps> = ({
         ) : (
           <div id="PageContent">
             <NavBar />
-            {hasBackButton && (
-              <div className="BackButtonContainer">
-                <CustomButton
-                  label={Icon.Back}
-                  onClick={() => navigate(-1)}
-                  background="black"
-                  size="medium"
-                  inverted
-                  round
-                  unBordered
-                />
-              </div>
-            )}
             {popupOpen && (
               <PopUp
                 key={popup.message}
@@ -115,7 +104,24 @@ const PageTemplate: React.FC<PageTemplateProps> = ({
                 singleButton={popup.singleButton}
               />
             )}
-            <div id="MainContent">{content}</div>
+            {/* The wrapper does not scroll, so the back button positioned
+                in it stays where it is while #MainContent scrolls. */}
+            <div id="MainContentWrapper">
+              {hasBackButton && (
+                <div className="BackButtonContainer">
+                  <CustomButton
+                    label={Icon.Back}
+                    onClick={() => navigate(-1)}
+                    background="black"
+                    size="medium"
+                    inverted
+                    round
+                    unBordered
+                  />
+                </div>
+              )}
+              <div id="MainContent">{content}</div>
+            </div>
           </div>
         )}
       </div>

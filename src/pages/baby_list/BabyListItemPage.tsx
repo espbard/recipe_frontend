@@ -151,6 +151,7 @@ const BabyListItemPage: React.FC = () => {
   const [notFound, setNotFound] = useState(false);
   const [name, setName] = useState("");
   const [editingLinkId, setEditingLinkId] = useState<number | null>(null);
+  const [editingName, setEditingName] = useState(false);
   const [uploading, setUploading] = useState(false);
   // An image upload can finish after the name was changed, so saves read the
   // latest item rather than the one from when they started.
@@ -206,11 +207,26 @@ const BabyListItemPage: React.FC = () => {
       });
   };
 
+  const startEditingName = () => {
+    if (item !== null) {
+      setName(item.name);
+      setEditingName(true);
+    }
+  };
+
+  const cancelEditingName = () => {
+    if (item !== null) {
+      setName(item.name);
+    }
+    setEditingName(false);
+  };
+
   const saveName = () => {
     if (item === null) {
       return;
     }
     const trimmed = name.trim();
+    setEditingName(false);
     if (trimmed === "") {
       setName(item.name);
       return;
@@ -424,19 +440,53 @@ const BabyListItemPage: React.FC = () => {
                     }}
                   />
                 </label>
-                <input
-                  className="BabyItemName"
-                  aria-label="Item name"
-                  maxLength={200}
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  onBlur={saveName}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.currentTarget.blur();
-                    }
-                  }}
-                />
+                {editingName ? (
+                  <div className="BabyItemNameRow BabyItemNameRowEditing">
+                    <input
+                      className="BabyItemNameInput"
+                      aria-label="Item name"
+                      maxLength={200}
+                      autoFocus
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          saveName();
+                        } else if (e.key === "Escape") {
+                          cancelEditingName();
+                        }
+                      }}
+                    />
+                    <button
+                      className="BabyItemNameAction"
+                      aria-label="Save name"
+                      title="Save"
+                      onClick={saveName}
+                    >
+                      ✔︎
+                    </button>
+                    <button
+                      className="BabyItemNameAction BabyItemNameCancel"
+                      aria-label="Cancel"
+                      title="Cancel"
+                      onClick={cancelEditingName}
+                    >
+                      ✖︎
+                    </button>
+                  </div>
+                ) : (
+                  <div className="BabyItemNameRow">
+                    <h2 className="BabyItemName">{item.name}</h2>
+                    <button
+                      className="BabyItemNameAction"
+                      aria-label="Edit name"
+                      title="Edit name"
+                      onClick={startEditingName}
+                    >
+                      ✎
+                    </button>
+                  </div>
+                )}
                 <div className="BabyItemRange">
                   {formatRange(priceRange(item.links))}
                 </div>

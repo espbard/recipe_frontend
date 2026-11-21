@@ -66,23 +66,64 @@
         }
     }
 
-    .BabyItemName {
+    .BabyItemNameRow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         width: 100%;
-        text-align: center;
-        border: none;
-        border-bottom: 2px solid transparent;
-        background: none;
-        color: var(--color-charcoal);
-        font-family: inherit;
-        font-style: inherit;
-        font-weight: 700;
-        font-size: var(--font-size-xxlarge);
+        // The edit button sits to the right of a centred name; the same room
+        // on the left keeps the name itself centred.
+        padding-left: 36px;
+        box-sizing: border-box;
+    }
 
-        &:hover,
-        &:focus {
-            outline: none;
-            border-bottom-color: var(--color-charcoal);
+    .BabyItemNameRowEditing {
+        padding-left: 0;
+    }
+
+    .BabyItemName {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        text-align: center;
+        font-size: var(--font-size-xxlarge);
+    }
+
+    .BabyItemNameInput {
+        @include baby-list-input;
+        flex: 1;
+        max-width: 420px;
+        text-align: center;
+        font-weight: 700;
+        font-size: var(--font-size-xlarge);
+    }
+
+    .BabyItemNameAction {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid var(--color-charcoal);
+        background: var(--color-baby-blue-darker);
+        color: var(--color-charcoal);
+        font-size: var(--font-size-xsmall);
+        font-style: normal;
+        line-height: 1;
+        padding: 0;
+        cursor: pointer;
+
+        &:hover {
+            filter: brightness(0.9);
         }
+
+        &:active {
+            filter: brightness(0.8);
+        }
+    }
+
+    .BabyItemNameCancel {
+        color: var(--color-imperial-red);
     }
 
     .BabyItemRange {
