@@ -6,8 +6,6 @@ import "./PageTemplate.scss";
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks";
 import { setServerConnection } from "../../../redux/globalSlice";
 import PopUp from "../../molecules/PopUp/PopUp";
-import { CustomButton } from "../../atoms/CustomButton/CustomButton";
-import { Icon } from "../../../common/common";
 import { useNavigate } from "react-router-dom";
 interface PageTemplateProps {
   content: JSX.Element | undefined;
@@ -108,17 +106,25 @@ const PageTemplate: React.FC<PageTemplateProps> = ({
                 in it stays where it is while #MainContent scrolls. */}
             <div id="MainContentWrapper">
               {hasBackButton && (
-                <div className="BackButtonContainer">
-                  <CustomButton
-                    label={Icon.Back}
-                    onClick={() => navigate(-1)}
-                    background="black"
-                    size="medium"
-                    inverted
-                    round
-                    unBordered
-                  />
-                </div>
+                // A drawn arrow rather than the "←" character: where a text
+                // glyph sits in its line depends on the font, which left it
+                // visibly off centre on some phones.
+                <button
+                  className="BackButton"
+                  aria-label="Back"
+                  onClick={() => navigate(-1)}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M19 12H5M11 6l-6 6 6 6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
               )}
               <div id="MainContent">{content}</div>
             </div>

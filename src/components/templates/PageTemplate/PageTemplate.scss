@@ -33,16 +33,45 @@
     }
 }
 
-.BackButtonContainer {
+.BackButton {
     position: absolute;
     top: 10px;
     left: 10px;
     // Above the page's sticky headers, below popups.
     z-index: 2;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
     border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     // Keeps the arrow readable over whatever scrolls underneath it.
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.85);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    color: var(--color-almost-black);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 1);
+    }
+
+    &:active {
+        filter: brightness(0.9);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-midnight-green);
+        outline-offset: 2px;
+    }
 }
 
 #LoadingPopUp {
