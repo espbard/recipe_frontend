@@ -1,0 +1,140 @@
+@import "./mixins";
+
+#BabyList {
+    @include baby-list-page;
+
+    #BabyListTitle {
+        position: sticky;
+        top: -15px;
+        z-index: 2;
+        background: var(--color-main);
+        margin: 0;
+        padding-top: 26px;
+        padding-bottom: 26px;
+        width: 100%;
+        text-align: center;
+    }
+
+    #BabyListContainer {
+        padding-left: 20px;
+        padding-right: 20px;
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 700px;
+        box-sizing: border-box;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .BabyListEmpty {
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .BabyListRow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 8px 0;
+        border: none;
+        border-bottom: 2px solid var(--color-almost-black);
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--color-main-darker);
+        }
+    }
+
+    .BabyListRowImage {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .BabyListRowName {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: var(--font-size-small);
+    }
+
+    .BabyListRowPrice {
+        flex-shrink: 0;
+        font-style: normal;
+        font-variant-numeric: tabular-nums;
+        font-size: var(--font-size-xsmall);
+    }
+
+    .BabyListRowChevron {
+        font-size: var(--font-size-xlarge);
+        font-style: normal;
+        line-height: 1;
+        padding-right: 4px;
+    }
+
+    .BabyListFooter {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        background: var(--color-main);
+        margin-top: auto;
+        padding-top: 10px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .BabyListTotal {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 6px 0 10px;
+        border-top: 3px double var(--color-almost-black);
+        font-weight: 600;
+
+        .BabyListTotalLabel {
+            font-size: var(--font-size-medium);
+        }
+
+        .BabyListTotalPrice {
+            font-style: normal;
+            font-variant-numeric: tabular-nums;
+            font-size: var(--font-size-medium);
+        }
+
+        .BabyListTotalNote {
+            flex-basis: 100%;
+            text-align: right;
+            font-weight: 400;
+            font-size: 14px;
+        }
+    }
+
+    .BabyListInputContainer {
+        display: flex;
+        gap: 10px;
+
+        .BabyListInput {
+            @include baby-list-input;
+            flex: 1;
+            font-size: var(--font-size-medium);
+        }
+
+        .BabyListButton {
+            @include baby-list-button;
+            font-size: var(--font-size-medium);
+        }
+    }
+}

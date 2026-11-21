@@ -192,6 +192,29 @@ class ServerIface {
     }
   }
 
+  // Returns the response body, or undefined (after showing the error popup)
+  // if the request failed.
+  async put(endpoint: string, data: any) {
+    try {
+      const response = await fetch(`${this.baseUrl}${endpoint}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) {
+        console.error("PUT request failed:", response.status);
+        this.setGlobalError("Failed to update: " + response.status);
+        return;
+      }
+      return await response.json();
+    } catch (error: any) {
+      console.error("PUT request failed:", error);
+      this.setGlobalError(error.message + ": " + endpoint);
+    }
+  }
+
   async delete(endpoint: string) {
     try {
       const response = await fetch(`${this.baseUrl}${endpoint}`, {

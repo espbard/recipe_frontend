@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import RecipeImg from "../../assets/images/recipe-svgrepo-com.svg";
 import CalendarImg from "../../assets/images/calendar-icon.svg";
 import ShoppingListImg from "../../assets/images/shopping_list.svg";
-import BlockImg from "../../assets/images/block-svgrepo-com.svg";
+import BabyImg from "../../assets/images/baby.svg";
 import Cookies from "js-cookie";
 
 const Home: React.FC = () => {
@@ -41,7 +41,15 @@ const Home: React.FC = () => {
           navigate("/shoppinglist");
         }}
       />
-      <PageLinkBox text="" color="unused" img={BlockImg} onClick={() => {}} />
+      <PageLinkBox
+        text="Baby Shopping List"
+        color="blue"
+        disabled={!tokenCookie}
+        img={BabyImg}
+        onClick={() => {
+          navigate("/babylist");
+        }}
+      />
     </div>
   );
 };

@@ -9,6 +9,10 @@
     flex: 1;
     justify-content: center;
     align-items: center;
+    // Longer labels wrap on narrow screens and should stay centred.
+    text-align: center;
+    padding: 0 8px;
+    box-sizing: border-box;
     cursor: pointer;
     // Button -> Don't select text
     -webkit-user-select: none;
@@ -55,6 +59,10 @@
 
 .PageLinkBox-yellow {
     background: var(--color-main-darker);
+}
+
+.PageLinkBox-blue {
+    background: var(--color-cerulean);
 }
 
 .PageLinkBox.PageLinkBox-unused {

@@ -1,0 +1,56 @@
+// Shares its look with the shopping list page: the same paper background,
+// serif italics and sticky title and footer.
+@mixin baby-list-page {
+    box-sizing: border-box;
+    min-height: calc(100% + 15px);
+    flex-shrink: 0;
+    width: 100%;
+    background: var(--color-main);
+    // Cancels out #MainContent's top padding so the background reaches the nav bar.
+    margin-top: -15px;
+    padding-top: 15px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    color: var(--color-charcoal);
+    display: flex;
+    flex-direction: column;
+}
+
+@mixin baby-list-input {
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 2px solid var(--color-charcoal);
+    background: var(--color-main-darker);
+    color: var(--color-charcoal);
+    padding: 4px 6px;
+    font-size: var(--font-size-xsmall);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    min-width: 0;
+}
+
+@mixin baby-list-button {
+    color: var(--color-charcoal);
+    border-radius: 8px;
+    border: 2px solid var(--color-charcoal);
+    background: var(--color-main-darker);
+    font-size: var(--font-size-xsmall);
+    font-family: cursive;
+    cursor: pointer;
+    padding: 4px 12px;
+
+    &:hover {
+        filter: brightness(0.9);
+        color: black;
+    }
+
+    &:active {
+        filter: brightness(0.8);
+    }
+
+    &:disabled {
+        cursor: wait;
+        filter: none;
+        opacity: 0.6;
+    }
+}

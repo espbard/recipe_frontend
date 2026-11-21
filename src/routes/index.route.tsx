@@ -12,6 +12,8 @@ import ShoppingList from "../pages/shopping_list/ShoppingList";
 import EditExternalRecipe from "../pages/edit_external_recipe/EditExternalRecipe";
 import Recipes from "../pages/recipes/Recipes";
 import ErrorPage from "../pages/error_page/ErrorPage";
+import BabyList from "../pages/baby_list/BabyList";
+import BabyListItemPage from "../pages/baby_list/BabyListItemPage";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const [userId, setUserId] = useState<number | null>(null);
@@ -88,6 +90,22 @@ const AppRoutes = () => {
             element={
               <ProtectedRoute>
                 <ShoppingList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/BabyList"
+            element={
+              <ProtectedRoute>
+                <BabyList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/BabyList/:id"
+            element={
+              <ProtectedRoute>
+                <BabyListItemPage />
               </ProtectedRoute>
             }
           />
