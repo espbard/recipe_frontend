@@ -3,16 +3,80 @@
 #BabyList {
     @include baby-list-page;
 
-    #BabyListTitle {
+    #BabyListHeader {
+        // Stays at the top while the list scrolls. The offset matches the
+        // page's negative top margin, which lifts it into #MainContent's
+        // padding.
         position: sticky;
         top: -15px;
         z-index: 2;
-        background: var(--color-main);
+        background: var(--color-baby-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        // Room on both sides for the toggle, so the title stays centred.
+        padding: 26px 76px;
+    }
+
+    #BabyListTitle {
         margin: 0;
-        padding-top: 26px;
-        padding-bottom: 26px;
-        width: 100%;
         text-align: center;
+    }
+
+    .BabyListTwinToggle {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        background: var(--color-cerulean);
+        color: var(--color-almost-white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        padding: 0;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        font-family: inherit;
+        font-style: normal;
+
+        img {
+            width: 38px;
+            height: 28px;
+        }
+
+        span {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        &:hover {
+            filter: brightness(1.1);
+        }
+
+        &:active {
+            filter: brightness(0.9);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--color-almost-black);
+            outline-offset: 2px;
+        }
+    }
+
+    // Pressed in: twin mode is on.
+    .BabyListTwinToggleOn {
+        background: var(--color-midnight-green);
+        border-color: var(--color-almost-white);
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
     #BabyListContainer {
@@ -48,7 +112,7 @@
         cursor: pointer;
 
         &:hover {
-            background: var(--color-main-darker);
+            background: var(--color-baby-blue-darker);
         }
     }
 
@@ -87,7 +151,7 @@
         position: sticky;
         bottom: 0;
         z-index: 1;
-        background: var(--color-main);
+        background: var(--color-baby-blue);
         margin-top: auto;
         padding-top: 10px;
         padding-bottom: 20px;

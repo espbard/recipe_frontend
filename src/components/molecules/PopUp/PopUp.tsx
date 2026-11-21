@@ -131,16 +131,6 @@ const PopUp: React.FC<PopUpProps> = ({
     );
   };
 
-  const deleteBabyListItem = async () => {
-    const res = await iface.delete("baby_list/" + curr_popup.id);
-    if (res === undefined) {
-      // iface.delete has already replaced this popup with its error.
-      return;
-    }
-    close();
-    navigate("/babylist", { replace: true });
-  };
-
   const reload = () => {
     dispatch(
       setPopup({
@@ -214,9 +204,6 @@ const PopUp: React.FC<PopUpProps> = ({
         break;
       case PopUpFunctions.CLEAR_SHOPPING_LIST:
         clearShoppingList();
-        break;
-      case PopUpFunctions.DELETE_BABY_LIST_ITEM:
-        deleteBabyListItem();
         break;
       case PopUpFunctions.HOME:
         close();

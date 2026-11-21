@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import PageTemplate from "../../components/templates/PageTemplate/PageTemplate";
 import RecipeImage from "../../components/atoms/RecipeImage/RecipeImage";
 import ErrorPage from "../error_page/ErrorPage";
@@ -15,10 +15,14 @@ import {
   formatRange,
   isHttpUrl,
   linkLabel,
+  listLabel,
+  listPath,
+  otherList,
   parsePrice,
   priceRange,
   priceToInput,
 } from "../../common/babyList";
+import useConfirm from "./useConfirm";
 import "./BabyListItemPage.scss";
 
 interface LinkFormValues {
@@ -153,7 +157,10 @@ const BabyListItemPage: React.FC = () => {
   const itemRef = useRef<BabyListItem | null>(null);
   itemRef.current = item;
 
+  const [confirmDialog, confirm] = useConfirm();
+
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const iface = new ServerIface();
@@ -259,8 +266,46 @@ const BabyListItemPage: React.FC = () => {
         setItem((current) =>
           current && { ...current, links: [...current.links, res] }
         );
+        // Not awaited: the form clears right away, and the question
+        // follows.
+        offerToCopyLink(values);
         return true;
       });
+  };
+
+  const offerToCopyLink = async (values: {
+    url: string;
+    title: string | null;
+    price: number | null;
+  }) => {
+    const current = itemRef.current;
+    if (current === null) {
+      return;
+    }
+    const other = listLabel(otherList(current.list));
+    let message = "Also add this option to " + other + "?";
+    if (current.counterpart_id === null) {
+      message +=
+        ' "' +
+        current.name +
+        '" is not on ' +
+        other +
+        " yet, so it will be added there with its picture and this option.";
+    }
+
+    const yes = await confirm({ title: "Add to both lists?", message });
+    if (!yes) {
+      return;
+    }
+    const res = await new ServerIface().post(
+      "baby_list/" + current.id + "/copy",
+      { link: values }
+    );
+    if (res === undefined || res.id === undefined) {
+      showError("Failed to add the option to " + other);
+      return;
+    }
+    setItem((latest) => latest && { ...latest, counterpart_id: res.id });
   };
 
   const updateLink = (
@@ -300,25 +345,30 @@ const BabyListItemPage: React.FC = () => {
     });
   };
 
-  const deleteItem = () => {
+  const deleteItem = async () => {
     if (item === null) {
       return;
     }
-    dispatch(
-      setPopup({
-        open: true,
-        isError: true,
-        title: "Confirm",
-        message:
-          'This will delete "' +
-          item.name +
-          '" and all of its links. Are you sure you want to continue?',
-        leftButtonText: "Delete",
-        rightButtonText: "Cancel",
-        onClickLeft: PopUpFunctions.DELETE_BABY_LIST_ITEM,
-        id: item.id,
-      })
-    );
+    const yes = await confirm({
+      title: "Confirm",
+      message:
+        'This will delete "' +
+        item.name +
+        '" and all of its links from ' +
+        listLabel(item.list) +
+        ". Are you sure you want to continue?",
+      yesText: "Delete",
+      noText: "Cancel",
+      danger: true,
+    });
+    if (!yes) {
+      return;
+    }
+    // iface.delete shows its own error popup on failure.
+    const res = await new ServerIface().delete("baby_list/" + item.id);
+    if (res !== undefined) {
+      navigate(listPath(item.list), { replace: true });
+    }
   };
 
   if (notFound) {
@@ -339,9 +389,13 @@ const BabyListItemPage: React.FC = () => {
       hasBackButton
       content={
         <div id="BabyListItemPage">
+          {confirmDialog}
           {item !== null && (
             <div id="BabyListItemContent">
               <div className="BabyItemHeader">
+                <span className="BabyItemListBadge">
+                  {item.list === "twin" ? "Twin list" : "Standard list"}
+                </span>
                 <label
                   className={
                     "BabyItemImage" + (uploading ? " BabyItemImageBusy" : "")

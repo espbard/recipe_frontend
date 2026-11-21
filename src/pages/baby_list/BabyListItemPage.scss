@@ -20,6 +20,18 @@
         gap: 8px;
     }
 
+    .BabyItemListBadge {
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--color-cerulean);
+        color: var(--color-almost-white);
+    }
+
     .BabyItemImage {
         position: relative;
         width: 180px;

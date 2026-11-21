@@ -11,12 +11,30 @@ export interface BabyListLink {
   price: number | null;
 }
 
+export type ListName = "standard" | "twin";
+
 export interface BabyListItem {
   id: number;
   name: string;
   image: string | null;
+  list: ListName;
+  // The same item on the other list, if it is there.
+  counterpart_id: number | null;
   links: BabyListLink[];
 }
+
+export const otherList = (list: ListName): ListName =>
+  list === "twin" ? "standard" : "twin";
+
+// "the twin list" / "the standard list", for prompts.
+export const listLabel = (list: ListName) =>
+  list === "twin" ? "the twin list" : "the standard list";
+
+export const parseListName = (value: string | null): ListName =>
+  value === "twin" ? "twin" : "standard";
+
+export const listPath = (list: ListName) =>
+  list === "twin" ? "/babylist?list=twin" : "/babylist";
 
 export interface PriceRange {
   min: number;

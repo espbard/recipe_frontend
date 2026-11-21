@@ -19,6 +19,8 @@ const item = (id: number, prices: (number | null)[]): BabyListItem => ({
   id,
   name: "Item " + id,
   image: null,
+  list: "standard",
+  counterpart_id: null,
   links: prices.map((p, i) => link(i, p)),
 });
 

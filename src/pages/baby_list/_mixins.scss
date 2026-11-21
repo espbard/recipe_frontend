@@ -1,11 +1,11 @@
-// Shares its look with the shopping list page: the same paper background,
-// serif italics and sticky title and footer.
+// Laid out like the shopping list page (serif italics, sticky title and
+// footer), but baby blue.
 @mixin baby-list-page {
     box-sizing: border-box;
     min-height: calc(100% + 15px);
     flex-shrink: 0;
     width: 100%;
-    background: var(--color-main);
+    background: var(--color-baby-blue);
     // Cancels out #MainContent's top padding so the background reaches the nav bar.
     margin-top: -15px;
     padding-top: 15px;
@@ -20,7 +20,7 @@
     box-sizing: border-box;
     border-radius: 8px;
     border: 2px solid var(--color-charcoal);
-    background: var(--color-main-darker);
+    background: var(--color-baby-blue-darker);
     color: var(--color-charcoal);
     padding: 4px 6px;
     font-size: var(--font-size-xsmall);
@@ -33,7 +33,7 @@
     color: var(--color-charcoal);
     border-radius: 8px;
     border: 2px solid var(--color-charcoal);
-    background: var(--color-main-darker);
+    background: var(--color-baby-blue-darker);
     font-size: var(--font-size-xsmall);
     font-family: cursive;
     cursor: pointer;
