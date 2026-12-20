@@ -52,6 +52,13 @@
 
             }
 
+            .EditExternalRecipeNotesInput {
+                resize: vertical;
+                min-height: 120px;
+                padding: 5px;
+                font-family: inherit;
+            }
+
             .EditExternalRecipeRowInput.InputHasError {
                 border: 2px solid var(--color-imperial-red);
 
@@ -59,6 +66,16 @@
                 animation: shake 0.2s;
                 animation-iteration-count: 5;
 
+            }
+        }
+
+        .EditExternalRecipeRow.EditExternalRecipeNotesRow {
+            max-height: none;
+            flex: none;
+
+            .EditExternalRecipeRowTitle {
+                align-items: flex-start;
+                padding-top: 5px;
             }
         }
     }

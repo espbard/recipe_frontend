@@ -18,6 +18,7 @@ const EditExternalRecipe: React.FC = () => {
   const [title, setTitle] = useState("");
   const [link, setLink] = useState("");
   const [meal, setMeal] = useState("");
+  const [notes, setNotes] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [image, setImage] = useState<File | null>(null);
 
@@ -76,6 +77,7 @@ const EditExternalRecipe: React.FC = () => {
         link: link,
         link_type: "placeholder",
         meal_type: meal,
+        notes: notes,
       })
       .then((res) => {
         dispatch(setGlobalLoading(false));
@@ -120,6 +122,7 @@ const EditExternalRecipe: React.FC = () => {
             link: link,
             link_type: "placeholder",
             meal_type: meal,
+            notes: notes,
           },
           ext_id
         )
@@ -204,6 +207,7 @@ const EditExternalRecipe: React.FC = () => {
               setLink(res[i].link);
               setMeal(res[i].meal_type);
               setImageUrl(res[i].image);
+              setNotes(res[i].notes ?? "");
             }
           }
         }
@@ -313,6 +317,15 @@ const EditExternalRecipe: React.FC = () => {
                   }}
                 />
               </div>
+            </div>
+            <div className="EditExternalRecipeRow EditExternalRecipeNotesRow">
+              <h3 className="EditExternalRecipeRowTitle">Notes: </h3>
+              <textarea
+                className="EditExternalRecipeRowInput EditExternalRecipeNotesInput"
+                placeholder="Your own notes, e.g. changes you made or tips"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
             </div>
           </div>
           <div id="EditExternalRecipeSubmit" onClick={onSubmitButtonPressed}>

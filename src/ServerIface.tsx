@@ -21,6 +21,7 @@ interface PutExternalRecipeIface {
   link_type: string;
   meal_type: string;
   image: string;
+  notes: string;
 }
 
 interface PostRecipeIface {
