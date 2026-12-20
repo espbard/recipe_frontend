@@ -21,7 +21,6 @@ const SearchDropdownItem: React.FC<SearchDropdownItemProps> = ({ id }) => {
     title: "",
     image: "",
   });
-  const [image, setImage] = useState<string>("");
 
   useEffect(() => {
     const iface = new ServerIface();
@@ -39,10 +38,6 @@ const SearchDropdownItem: React.FC<SearchDropdownItemProps> = ({ id }) => {
               image: response[0].image,
             };
             setRecipe(temp_recipe);
-            if (response[0].image !== "") {
-              let cdn_url = iface.getCdn();
-              setImage(cdn_url + response[0].image);
-            }
           }
         });
     } else {
@@ -54,10 +49,6 @@ const SearchDropdownItem: React.FC<SearchDropdownItemProps> = ({ id }) => {
             image: response[0].image,
           };
           setRecipe(temp_recipe);
-          if (response[0].image !== "") {
-            let cdn_url = iface.getCdn();
-            setImage(cdn_url + response[0].image);
-          }
         }
       });
     }
@@ -77,7 +68,8 @@ const SearchDropdownItem: React.FC<SearchDropdownItemProps> = ({ id }) => {
   return (
     <div className="SearchDropdownItem" onClick={handleClick}>
       <div className="SearchDropdownImageContainer">
-        <RecipeImage image={image} alt="Recipe" />
+        {/* The stored name, not a CDN URL, so the thumbnail can be found. */}
+        <RecipeImage image={recipe.image} alt="Recipe" thumbnail />
       </div>
       <div className="SearchDropdownTextContainer">
         <p>{Capitalize(recipe.title)}</p>

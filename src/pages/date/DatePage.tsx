@@ -175,7 +175,7 @@ const DatePage: React.FC = () => {
             </h1>
             {recipe.id > 0 ? (
               <div className="DatePageRecipe" onClick={onRecipePressed}>
-                <RecipeImage image={recipe.image} alt={recipe.title} />
+                <RecipeImage image={recipe.image} alt={recipe.title} thumbnail />
                 <h1>{recipe.title}</h1>
               </div>
             ) : (

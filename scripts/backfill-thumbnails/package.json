@@ -1,0 +1,12 @@
+{
+  "name": "backfill-thumbnails",
+  "private": true,
+  "description": "One-off: create thumbnails for recipe images uploaded before thumbnails existed.",
+  "type": "module",
+  "scripts": {
+    "backfill": "node backfill.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

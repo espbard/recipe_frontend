@@ -80,7 +80,11 @@ export class RecipeCard extends Component<RecipeCardProps, RecipeCardStates> {
     return (
       <NavLink to={"/recipe/" + recipe_page_id} className={recipeCardClasses}>
         <div className="RecipeCardImageContainer">
-          <RecipeImage image={this.props.recipe_object.image} alt="Recipe" />
+          <RecipeImage
+            image={this.props.recipe_object.image}
+            alt="Recipe"
+            thumbnail
+          />
         </div>
         <div className="RecipeCardContentContainer">
           <div className="RecipeCardTitleContainer">

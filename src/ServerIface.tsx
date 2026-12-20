@@ -1,6 +1,7 @@
 import store from "./redux/store";
 import { setError, setPopup } from "./redux/globalSlice";
 import { ErrorCodes, Ingredient } from "./common/common";
+import { createThumbnail } from "./common/images";
 
 const CDN_URL = "https://cdn-server.espen-bardevik.workers.dev/";
 
@@ -174,7 +175,32 @@ class ServerIface {
       res.message = "Failed to upload image";
       this.setGlobalError(res.message);
     }
+
+    if (res.success && res.message) {
+      await this.uploadThumbnail(file, res.message);
+    }
     return res;
+  }
+
+  // Stores the small copy of an uploaded image that lists and thumbnails load
+  // (see common/images). Waited for, so a list opened straight after saving
+  // already finds it. A failure is only logged: those views then fall back to
+  // the full image, so saving the recipe must not fail because of it.
+  private async uploadThumbnail(image: File, image_name: string) {
+    try {
+      const thumbnail = await createThumbnail(image, image_name);
+      const formData = new FormData();
+      formData.append("file", thumbnail);
+      const response = await fetch(`${this.baseUrl}upload`, {
+        method: "POST",
+        body: formData,
+      });
+      if (!response.ok) {
+        console.warn("Thumbnail upload failed:", response.statusText);
+      }
+    } catch (error) {
+      console.warn("Thumbnail upload failed:", error);
+    }
   }
 
   async post(endpoint: string, data: any) {

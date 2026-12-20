@@ -143,6 +143,7 @@ const SelectRecipeBox: React.FC<SelectRecipeBoxProps> = ({
                   image={e.image}
                   alt={e.title}
                   className="SelectRecipeListItemImage"
+                  thumbnail
                 />
                 <p className="SelectRecipeListItemTitle">{e.title}</p>
               </div>

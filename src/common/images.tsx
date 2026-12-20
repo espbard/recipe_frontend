@@ -66,3 +66,48 @@ export const resizeImage = (
     );
   });
 };
+
+// Lists, search results, the recipe picker and the calendar show recipe images
+// at most about 350 CSS pixels wide, but the stored image is up to 1200px (and
+// images uploaded before uploads were resized can be several megabytes). Each
+// upload therefore also stores a small copy that those views load instead.
+// It is always JPEG, which every browser can encode, so its name can be worked
+// out from the stored image name alone.
+export const THUMBNAIL_MAX_SIZE = 640;
+const THUMBNAIL_QUALITY = 75;
+const THUMBNAIL_PREFIX = "thumb_";
+const THUMBNAIL_EXTENSION = ".jpeg";
+
+// The thumbnail's name for an image stored under `image_name`. The full name,
+// extension included, is kept so images that differ only in extension do not
+// share a thumbnail. scripts/backfill-thumbnails uses the same rule.
+export const thumbnail_name = (image_name: string) =>
+  THUMBNAIL_PREFIX + image_name + THUMBNAIL_EXTENSION;
+
+export const createThumbnail = (
+  image: File,
+  image_name: string
+): Promise<File> => {
+  return new Promise((resolve, reject) => {
+    Resizer.imageFileResizer(
+      image,
+      THUMBNAIL_MAX_SIZE,
+      THUMBNAIL_MAX_SIZE,
+      JPEG_FORMAT,
+      THUMBNAIL_QUALITY,
+      0,
+      (uri) => {
+        if (uri instanceof File) {
+          resolve(
+            new File([uri], thumbnail_name(image_name), {
+              type: "image/" + JPEG_FORMAT,
+            })
+          );
+        } else {
+          reject(new Error("Failed to create thumbnail"));
+        }
+      },
+      "file"
+    );
+  });
+};
