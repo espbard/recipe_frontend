@@ -1,10 +1,13 @@
+// The card takes the height of its content. It used to be 100vh, which the
+// page's flex layout shrank to the space left on screen, so on small phones,
+// and whenever the keyboard shrank the viewport, the lower rows and the Submit
+// button were cut off with no way to scroll to them.
 #EditExternalRecipe {
-    height: 100vh;
+    flex: none;
     display: flex;
     flex-direction: column;
     background: var(--color-white);
     border-radius: 20px;
-    overflow: hidden;
     margin: 20px;
     margin-top: 0;
 
@@ -21,11 +24,13 @@
 
         .EditExternalRecipeRow {
             display: grid;
-            grid-auto-columns: 25% 75%;
+            // At least wide enough for the longest label, so "Image:" and
+            // "Notes:" are not cut off on narrow phones.
+            grid-template-columns: minmax(90px, 25%) minmax(0, 1fr);
             grid-auto-rows: 100%;
-            flex: 5;
+            flex: none;
+            height: 50px;
             margin-bottom: 10px;
-            max-height: 60px;
 
             .EditExternalRecipeRowTitle {
                 font-size: var(--font-size-large);
@@ -70,8 +75,8 @@
         }
 
         .EditExternalRecipeRow.EditExternalRecipeNotesRow {
-            max-height: none;
-            flex: none;
+            height: auto;
+            grid-auto-rows: auto;
 
             .EditExternalRecipeRowTitle {
                 align-items: flex-start;
@@ -148,7 +153,12 @@
         box-shadow: inset 0 0 5px 2px rgba(0, 0, 0, 0.3);
     }
 
+    // Stays in view at the bottom of the screen while the form is taller than
+    // the screen, e.g. on small phones or with the keyboard open.
     #EditExternalRecipeSubmit {
+        position: sticky;
+        bottom: 0;
+        border-radius: 0 0 20px 20px;
         background: var(--color-midnight-green);
         color: var(--color-almost-white);
         font-size: var(--font-size-xxlarge);

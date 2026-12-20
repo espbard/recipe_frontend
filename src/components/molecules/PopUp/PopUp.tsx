@@ -164,11 +164,16 @@ const PopUp: React.FC<PopUpProps> = ({
         close();
         break;
       case PopUpFunctions.GO_BACK:
-        if (navigate(-1) === undefined) {
+        // navigate() returns nothing, so its result cannot tell whether there
+        // was a page to go back to. React Router keeps the position in the
+        // history in history.state.idx; 0 means this app has no earlier page.
+        if (window.history.state?.idx > 0) {
+          navigate(-1);
+        } else {
           navigate("/");
-          close();
-          break;
         }
+        // The page left behind may have changed what the recipe list shows.
+        dispatch(setRecipeList([]));
         close();
         break;
       case PopUpFunctions.GO_TO_RECIPE:
@@ -193,12 +198,14 @@ const PopUp: React.FC<PopUpProps> = ({
         close();
         break;
       case PopUpFunctions.GO_TO_NEW_EXTERNAL_RECIPE:
-        navigate(-1);
         if (curr_popup.id === undefined) {
           close();
           break;
         }
-        navigate("/recipe/e" + curr_popup.id);
+        // Replaces the form, so Back from the new recipe does not return to
+        // it. This used to call navigate(-1) first; that step back finished
+        // after the navigation to the recipe and undid it.
+        navigate("/recipe/e" + curr_popup.id, { replace: true });
         dispatch(setRecipeList([]));
         close();
         break;

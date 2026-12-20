@@ -142,6 +142,8 @@ const EditExternalRecipe: React.FC = () => {
                 open: true,
                 isError: false,
                 message: "Successfully updated recipe",
+                // The edit page is opened from the recipe page, so going back
+                // returns to it, and it loads the saved recipe again.
                 onClickLeft: PopUpFunctions.GO_BACK,
                 onClickRight: PopUpFunctions.CLOSE_AND_REFRESH_RECIPES,
                 leftButtonText: "Go to recipe",
