@@ -156,6 +156,17 @@
             }
         }
 
+        #RecipeNotesContainer {
+            .RecipeNotes {
+                margin: 0;
+                font-weight: 500;
+                padding-left: 10px;
+                padding-right: 10px;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+        }
+
         #RecipeDescriptionContainer {
             display: flex;
             flex-direction: column;

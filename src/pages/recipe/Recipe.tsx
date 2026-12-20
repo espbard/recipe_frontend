@@ -38,6 +38,7 @@ interface RecipeIfaceWorking {
   meal_type: string | null;
   user_id: number | null;
   link: string | null;
+  notes: string | null;
   is_external: boolean | null;
 }
 
@@ -65,6 +66,7 @@ const Recipe: React.FC = () => {
     portions: 0,
     meal_type: "",
     link: "",
+    notes: null,
     is_external: false,
   });
   const [author, setAuthor] = useState<string>("");
@@ -150,6 +152,7 @@ const Recipe: React.FC = () => {
         portions: response.portions,
         meal_type: response.meal_type ? response.meal_type : "N/A",
         link: response.link,
+        notes: response.notes ?? null,
         is_external: is_external || false,
       };
 
@@ -463,6 +466,15 @@ const Recipe: React.FC = () => {
                       {recipe.created_at !== null &&
                         FormatDate(recipe.created_at)}
                     </p>
+                  </div>
+                </div>
+              )}
+
+              {is_external && recipe.notes && (
+                <div className="RecipeRow" id="RecipeNotesContainer">
+                  <div>
+                    <h4 className="RecipeSubTitle">Notes:</h4>
+                    <p className="RecipeNotes">{recipe.notes}</p>
                   </div>
                 </div>
               )}
